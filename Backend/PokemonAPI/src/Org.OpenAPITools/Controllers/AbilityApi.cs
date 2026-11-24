@@ -19,6 +19,8 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Org.OpenAPITools.Attributes;
 using Org.OpenAPITools.Models;
+using PokeApiNet;
+using System.Threading.Tasks;
 
 namespace Org.OpenAPITools.Controllers
 { 
@@ -27,7 +29,18 @@ namespace Org.OpenAPITools.Controllers
     /// </summary>
     [ApiController]
     public class AbilityApiController : ControllerBase
-    { 
+    {
+        PokeApiClient pokeApiClient;
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="pokeApiClient"></param>
+        public AbilityApiController(PokeApiClient pokeApiClient)
+        {
+            this.pokeApiClient = pokeApiClient;
+        }
+
+
         /// <summary>
         /// Get paginated abilities
         /// </summary>
@@ -39,19 +52,38 @@ namespace Org.OpenAPITools.Controllers
         [ValidateModelState]
         [SwaggerOperation("GetAbilities")]
         [SwaggerResponse(statusCode: 200, type: typeof(AbilityPage), description: "A paginated list of abilities")]
-        public virtual IActionResult GetAbilities([FromQuery (Name = "limit")][Range(1, 100)]int? limit, [FromQuery (Name = "offset")]int? offset)
+        public virtual async Task<IActionResult> GetAbilities([FromQuery (Name = "limit")][Range(1, 100)]int? limit = 20, [FromQuery (Name = "offset")]int? offset = 0)
         {
+            try
+            {
+                NamedApiResourceList<PokeApiNet.Ability> apiAbilities = await pokeApiClient.GetNamedResourcePageAsync<PokeApiNet.Ability>(limit.Value, offset.Value); ;
+                List<Models.Ability> abilities = new List<Models.Ability>();
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default);
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"items\" : [ {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"effect\" : \"effect\",\r\n    \"flavorText\" : \"flavorText\"\r\n  }, {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"effect\" : \"effect\",\r\n    \"flavorText\" : \"flavorText\"\r\n  } ],\r\n  \"pagination\" : {\r\n    \"limit\" : 4,\r\n    \"offset\" : 7,\r\n    \"total\" : 1\r\n  }\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<AbilityPage>(exampleJson)
-            : default;
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+                foreach (var item in apiAbilities.Results)
+                {
+                    PokeApiNet.Ability apiAbility = await pokeApiClient.GetResourceAsync<PokeApiNet.Ability>(item.Name);
+
+                    abilities.Add(
+                        new Models.Ability()
+                        {
+                            Id = apiAbility.Id,
+                            Name = apiAbility.Name,
+                            FlavorText = apiAbility.FlavorTextEntries.Find(entry => entry.Language.Name == "en").FlavorText,
+                            Effect = apiAbility.EffectEntries.Find(entry => entry.Language.Name == "en").Effect,
+                        }
+                        );
+                }
+
+                AbilityPage abilityPage = new AbilityPage();
+                abilityPage.Items = abilities;
+                abilityPage.Pagination = new Pagination() { Limit = limit.Value, Offset = offset.Value + limit.Value, Total = apiAbilities.Count };
+
+                return StatusCode(200, abilityPage);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, e.Message);
+            }
         }
 
         /// <summary>
@@ -64,22 +96,27 @@ namespace Org.OpenAPITools.Controllers
         [Route("/api/abilities/{identifier}")]
         [ValidateModelState]
         [SwaggerOperation("GetAbilityByIdentifier")]
-        [SwaggerResponse(statusCode: 200, type: typeof(Ability), description: "Ability found")]
-        public virtual IActionResult GetAbilityByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
+        [SwaggerResponse(statusCode: 200, type: typeof(Models.Ability), description: "Ability found")]
+        public virtual async Task<IActionResult> GetAbilityByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
         {
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default);
-            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(404);
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"id\" : 5,\r\n  \"name\" : \"name\",\r\n  \"effect\" : \"effect\",\r\n  \"flavorText\" : \"flavorText\"\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<Ability>(exampleJson)
-            : default;
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+            try
+            {
+                PokeApiNet.Ability apiAbility = await pokeApiClient.GetResourceAsync<PokeApiNet.Ability>(identifier);
+                Models.Ability ability = new Models.Ability
+                {
+                    Id = apiAbility.Id,
+                    Name = apiAbility.Name,
+                    FlavorText = apiAbility.FlavorTextEntries.Find(entry => entry.Language.Name == "en").FlavorText,
+                    Effect = apiAbility.EffectEntries.Find(entry => entry.Language.Name == "en").Effect,
+                };
+
+                return StatusCode(200, ability);
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, e.Message);
+            }
         }
     }
 }

@@ -24,6 +24,7 @@ using Org.OpenAPITools.Authentication;
 using Org.OpenAPITools.Filters;
 using Org.OpenAPITools.OpenApi;
 using Org.OpenAPITools.Formatters;
+using PokeApiNet;
 
 namespace Org.OpenAPITools
 {
@@ -92,8 +93,7 @@ namespace Org.OpenAPITools
                     });
                     c.CustomSchemaIds(type => type.FriendlyId(true));
                     c.IncludeXmlComments($"{AppContext.BaseDirectory}{Path.DirectorySeparatorChar}{Assembly.GetExecutingAssembly().GetName().Name}.xml");
-                    // Sets the basePath property in the OpenAPI document generated
-                    c.DocumentFilter<BasePathFilter>("/api");
+                    
 
                     // Include DataAnnotation attributes on Controller Action parameters as OpenAPI validation rules (e.g required, pattern, ..)
                     // Use [ValidateModelState] on Actions to actually validate it in C# as well!
@@ -101,6 +101,8 @@ namespace Org.OpenAPITools
                 });
                 services
                     .AddSwaggerGenNewtonsoftSupport();
+                services
+                    .AddSingleton<PokeApiClient>();
         }
 
         /// <summary>

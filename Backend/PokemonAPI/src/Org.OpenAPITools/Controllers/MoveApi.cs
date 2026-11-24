@@ -41,6 +41,7 @@ namespace Org.OpenAPITools.Controllers
         [SwaggerResponse(statusCode: 200, type: typeof(Move), description: "Move found")]
         public virtual IActionResult GetMoveByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
         {
+            
 
             //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
             // return StatusCode(200, default);
