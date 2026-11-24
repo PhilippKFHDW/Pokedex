@@ -1,0 +1,853 @@
+{
+  "openapi" : "3.0.3",
+  "info" : {
+    "description" : "API for retrieving Pokémon, abilities, moves, types and communicating with an AI assistant.",
+    "title" : "Pokemon API",
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "/api"
+  } ],
+  "tags" : [ {
+    "name" : "Pokemon"
+  }, {
+    "name" : "Ability"
+  }, {
+    "name" : "Move"
+  }, {
+    "name" : "Type"
+  }, {
+    "name" : "Chat"
+  } ],
+  "paths" : {
+    "/pokemon" : {
+      "get" : {
+        "operationId" : "getPokemon",
+        "parameters" : [ {
+          "description" : "Maximum number of items to return",
+          "explode" : true,
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          },
+          "style" : "form"
+        }, {
+          "description" : "Number of items to skip",
+          "explode" : true,
+          "in" : "query",
+          "name" : "offset",
+          "required" : false,
+          "schema" : {
+            "default" : 0,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "style" : "form"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PokemonPage"
+                }
+              }
+            },
+            "description" : "A paginated list of Pokémon"
+          }
+        },
+        "summary" : "Get paginated Pokémon",
+        "tags" : [ "Pokemon" ]
+      }
+    },
+    "/pokemon/{identifier}" : {
+      "get" : {
+        "operationId" : "getPokemonByIdentifier",
+        "parameters" : [ {
+          "description" : "Pokémon id or name",
+          "explode" : false,
+          "in" : "path",
+          "name" : "identifier",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Pokemon"
+                }
+              }
+            },
+            "description" : "Pokémon found"
+          },
+          "404" : {
+            "description" : "Pokémon not found"
+          }
+        },
+        "summary" : "Get a Pokémon by id or name",
+        "tags" : [ "Pokemon" ]
+      }
+    },
+    "/abilities" : {
+      "get" : {
+        "operationId" : "getAbilities",
+        "parameters" : [ {
+          "description" : "Maximum number of items to return",
+          "explode" : true,
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          },
+          "style" : "form"
+        }, {
+          "description" : "Number of items to skip",
+          "explode" : true,
+          "in" : "query",
+          "name" : "offset",
+          "required" : false,
+          "schema" : {
+            "default" : 0,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "style" : "form"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AbilityPage"
+                }
+              }
+            },
+            "description" : "A paginated list of abilities"
+          }
+        },
+        "summary" : "Get paginated abilities",
+        "tags" : [ "Ability" ]
+      }
+    },
+    "/abilities/{identifier}" : {
+      "get" : {
+        "operationId" : "getAbilityByIdentifier",
+        "parameters" : [ {
+          "description" : "Ability id or name",
+          "explode" : false,
+          "in" : "path",
+          "name" : "identifier",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Ability"
+                }
+              }
+            },
+            "description" : "Ability found"
+          },
+          "404" : {
+            "description" : "Ability not found"
+          }
+        },
+        "summary" : "Get an ability by id or name",
+        "tags" : [ "Ability" ]
+      }
+    },
+    "/moves" : {
+      "get" : {
+        "operationId" : "getMoves",
+        "parameters" : [ {
+          "description" : "Maximum number of items to return",
+          "explode" : true,
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          },
+          "style" : "form"
+        }, {
+          "description" : "Number of items to skip",
+          "explode" : true,
+          "in" : "query",
+          "name" : "offset",
+          "required" : false,
+          "schema" : {
+            "default" : 0,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "style" : "form"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MovePage"
+                }
+              }
+            },
+            "description" : "A paginated list of moves"
+          }
+        },
+        "summary" : "Get paginated moves",
+        "tags" : [ "Move" ]
+      }
+    },
+    "/moves/{identifier}" : {
+      "get" : {
+        "operationId" : "getMoveByIdentifier",
+        "parameters" : [ {
+          "description" : "Move id or name",
+          "explode" : false,
+          "in" : "path",
+          "name" : "identifier",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Move"
+                }
+              }
+            },
+            "description" : "Move found"
+          },
+          "404" : {
+            "description" : "Move not found"
+          }
+        },
+        "summary" : "Get a move by id or name",
+        "tags" : [ "Move" ]
+      }
+    },
+    "/types" : {
+      "get" : {
+        "operationId" : "getTypes",
+        "parameters" : [ {
+          "description" : "Maximum number of items to return",
+          "explode" : true,
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          },
+          "style" : "form"
+        }, {
+          "description" : "Number of items to skip",
+          "explode" : true,
+          "in" : "query",
+          "name" : "offset",
+          "required" : false,
+          "schema" : {
+            "default" : 0,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "style" : "form"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TypePage"
+                }
+              }
+            },
+            "description" : "A paginated list of types"
+          }
+        },
+        "summary" : "Get paginated types",
+        "tags" : [ "Type" ]
+      }
+    },
+    "/types/{identifier}" : {
+      "get" : {
+        "operationId" : "getTypeByIdentifier",
+        "parameters" : [ {
+          "description" : "Type id or name",
+          "explode" : false,
+          "in" : "path",
+          "name" : "identifier",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "style" : "simple"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Type"
+                }
+              }
+            },
+            "description" : "Type found"
+          },
+          "404" : {
+            "description" : "Type not found"
+          }
+        },
+        "summary" : "Get a type by id or name",
+        "tags" : [ "Type" ]
+      }
+    },
+    "/chat" : {
+      "post" : {
+        "operationId" : "chat",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Message"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Message"
+                }
+              }
+            },
+            "description" : "AI response message"
+          }
+        },
+        "summary" : "Send a message to the AI",
+        "tags" : [ "Chat" ]
+      }
+    }
+  },
+  "components" : {
+    "parameters" : {
+      "Limit" : {
+        "description" : "Maximum number of items to return",
+        "explode" : true,
+        "in" : "query",
+        "name" : "limit",
+        "required" : false,
+        "schema" : {
+          "default" : 20,
+          "maximum" : 100,
+          "minimum" : 1,
+          "type" : "integer"
+        },
+        "style" : "form"
+      },
+      "Offset" : {
+        "description" : "Number of items to skip",
+        "explode" : true,
+        "in" : "query",
+        "name" : "offset",
+        "required" : false,
+        "schema" : {
+          "default" : 0,
+          "minimum" : 0,
+          "type" : "integer"
+        },
+        "style" : "form"
+      }
+    },
+    "schemas" : {
+      "Pokemon" : {
+        "example" : {
+          "id" : 0,
+          "name" : "name",
+          "height" : 6,
+          "order" : 1,
+          "abilities" : [ {
+            "id" : 5,
+            "name" : "name",
+            "effect" : "effect",
+            "flavorText" : "flavorText"
+          }, {
+            "id" : 5,
+            "name" : "name",
+            "effect" : "effect",
+            "flavorText" : "flavorText"
+          } ],
+          "moves" : [ {
+            "id" : 5,
+            "name" : "name",
+            "type" : {
+              "id" : 2,
+              "name" : "name"
+            },
+            "accuracy" : 7,
+            "pp" : 9,
+            "priority" : 3,
+            "power" : 2,
+            "flavorText" : "flavorText"
+          }, {
+            "id" : 5,
+            "name" : "name",
+            "type" : {
+              "id" : 2,
+              "name" : "name"
+            },
+            "accuracy" : 7,
+            "pp" : 9,
+            "priority" : 3,
+            "power" : 2,
+            "flavorText" : "flavorText"
+          } ],
+          "types" : [ {
+            "id" : 2,
+            "name" : "name"
+          }, {
+            "id" : 2,
+            "name" : "name"
+          } ],
+          "description" : "description",
+          "flavorText" : "flavorText",
+          "spriteUrl" : "https://openapi-generator.tech"
+        },
+        "properties" : {
+          "id" : {
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "height" : {
+            "type" : "integer"
+          },
+          "order" : {
+            "type" : "integer"
+          },
+          "abilities" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Ability"
+            },
+            "type" : "array"
+          },
+          "moves" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Move"
+            },
+            "type" : "array"
+          },
+          "types" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Type"
+            },
+            "type" : "array"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "flavorText" : {
+            "type" : "string"
+          },
+          "spriteUrl" : {
+            "format" : "uri",
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "Ability" : {
+        "example" : {
+          "id" : 5,
+          "name" : "name",
+          "effect" : "effect",
+          "flavorText" : "flavorText"
+        },
+        "properties" : {
+          "id" : {
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "effect" : {
+            "type" : "string"
+          },
+          "flavorText" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "Move" : {
+        "example" : {
+          "id" : 5,
+          "name" : "name",
+          "type" : {
+            "id" : 2,
+            "name" : "name"
+          },
+          "accuracy" : 7,
+          "pp" : 9,
+          "priority" : 3,
+          "power" : 2,
+          "flavorText" : "flavorText"
+        },
+        "properties" : {
+          "id" : {
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "type" : {
+            "$ref" : "#/components/schemas/Type"
+          },
+          "accuracy" : {
+            "type" : "integer"
+          },
+          "pp" : {
+            "type" : "integer"
+          },
+          "priority" : {
+            "type" : "integer"
+          },
+          "power" : {
+            "type" : "integer"
+          },
+          "flavorText" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "Type" : {
+        "example" : {
+          "id" : 2,
+          "name" : "name"
+        },
+        "properties" : {
+          "id" : {
+            "type" : "integer"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "name" ],
+        "type" : "object"
+      },
+      "Message" : {
+        "example" : {
+          "timestamp" : "2000-01-23T04:56:07.000+00:00",
+          "message" : "message",
+          "author" : "user"
+        },
+        "properties" : {
+          "timestamp" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "author" : {
+            "$ref" : "#/components/schemas/Author"
+          }
+        },
+        "required" : [ "author", "message", "timestamp" ],
+        "type" : "object"
+      },
+      "Author" : {
+        "enum" : [ "user", "system", "ai" ],
+        "type" : "string"
+      },
+      "Pagination" : {
+        "example" : {
+          "limit" : 4,
+          "offset" : 7,
+          "total" : 1
+        },
+        "properties" : {
+          "limit" : {
+            "type" : "integer"
+          },
+          "offset" : {
+            "type" : "integer"
+          },
+          "total" : {
+            "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
+      "PokemonPage" : {
+        "example" : {
+          "items" : [ {
+            "id" : 0,
+            "name" : "name",
+            "height" : 6,
+            "order" : 1,
+            "abilities" : [ {
+              "id" : 5,
+              "name" : "name",
+              "effect" : "effect",
+              "flavorText" : "flavorText"
+            }, {
+              "id" : 5,
+              "name" : "name",
+              "effect" : "effect",
+              "flavorText" : "flavorText"
+            } ],
+            "moves" : [ {
+              "id" : 5,
+              "name" : "name",
+              "type" : {
+                "id" : 2,
+                "name" : "name"
+              },
+              "accuracy" : 7,
+              "pp" : 9,
+              "priority" : 3,
+              "power" : 2,
+              "flavorText" : "flavorText"
+            }, {
+              "id" : 5,
+              "name" : "name",
+              "type" : {
+                "id" : 2,
+                "name" : "name"
+              },
+              "accuracy" : 7,
+              "pp" : 9,
+              "priority" : 3,
+              "power" : 2,
+              "flavorText" : "flavorText"
+            } ],
+            "types" : [ {
+              "id" : 2,
+              "name" : "name"
+            }, {
+              "id" : 2,
+              "name" : "name"
+            } ],
+            "description" : "description",
+            "flavorText" : "flavorText",
+            "spriteUrl" : "https://openapi-generator.tech"
+          }, {
+            "id" : 0,
+            "name" : "name",
+            "height" : 6,
+            "order" : 1,
+            "abilities" : [ {
+              "id" : 5,
+              "name" : "name",
+              "effect" : "effect",
+              "flavorText" : "flavorText"
+            }, {
+              "id" : 5,
+              "name" : "name",
+              "effect" : "effect",
+              "flavorText" : "flavorText"
+            } ],
+            "moves" : [ {
+              "id" : 5,
+              "name" : "name",
+              "type" : {
+                "id" : 2,
+                "name" : "name"
+              },
+              "accuracy" : 7,
+              "pp" : 9,
+              "priority" : 3,
+              "power" : 2,
+              "flavorText" : "flavorText"
+            }, {
+              "id" : 5,
+              "name" : "name",
+              "type" : {
+                "id" : 2,
+                "name" : "name"
+              },
+              "accuracy" : 7,
+              "pp" : 9,
+              "priority" : 3,
+              "power" : 2,
+              "flavorText" : "flavorText"
+            } ],
+            "types" : [ {
+              "id" : 2,
+              "name" : "name"
+            }, {
+              "id" : 2,
+              "name" : "name"
+            } ],
+            "description" : "description",
+            "flavorText" : "flavorText",
+            "spriteUrl" : "https://openapi-generator.tech"
+          } ],
+          "pagination" : {
+            "limit" : 4,
+            "offset" : 7,
+            "total" : 1
+          }
+        },
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Pokemon"
+            },
+            "type" : "array"
+          },
+          "pagination" : {
+            "$ref" : "#/components/schemas/Pagination"
+          }
+        },
+        "type" : "object"
+      },
+      "AbilityPage" : {
+        "example" : {
+          "items" : [ {
+            "id" : 5,
+            "name" : "name",
+            "effect" : "effect",
+            "flavorText" : "flavorText"
+          }, {
+            "id" : 5,
+            "name" : "name",
+            "effect" : "effect",
+            "flavorText" : "flavorText"
+          } ],
+          "pagination" : {
+            "limit" : 4,
+            "offset" : 7,
+            "total" : 1
+          }
+        },
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Ability"
+            },
+            "type" : "array"
+          },
+          "pagination" : {
+            "$ref" : "#/components/schemas/Pagination"
+          }
+        },
+        "type" : "object"
+      },
+      "MovePage" : {
+        "example" : {
+          "items" : [ {
+            "id" : 5,
+            "name" : "name",
+            "type" : {
+              "id" : 2,
+              "name" : "name"
+            },
+            "accuracy" : 7,
+            "pp" : 9,
+            "priority" : 3,
+            "power" : 2,
+            "flavorText" : "flavorText"
+          }, {
+            "id" : 5,
+            "name" : "name",
+            "type" : {
+              "id" : 2,
+              "name" : "name"
+            },
+            "accuracy" : 7,
+            "pp" : 9,
+            "priority" : 3,
+            "power" : 2,
+            "flavorText" : "flavorText"
+          } ],
+          "pagination" : {
+            "limit" : 4,
+            "offset" : 7,
+            "total" : 1
+          }
+        },
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Move"
+            },
+            "type" : "array"
+          },
+          "pagination" : {
+            "$ref" : "#/components/schemas/Pagination"
+          }
+        },
+        "type" : "object"
+      },
+      "TypePage" : {
+        "example" : {
+          "items" : [ {
+            "id" : 2,
+            "name" : "name"
+          }, {
+            "id" : 2,
+            "name" : "name"
+          } ],
+          "pagination" : {
+            "limit" : 4,
+            "offset" : 7,
+            "total" : 1
+          }
+        },
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/Type"
+            },
+            "type" : "array"
+          },
+          "pagination" : {
+            "$ref" : "#/components/schemas/Pagination"
+          }
+        },
+        "type" : "object"
+      }
+    }
+  }
+}
