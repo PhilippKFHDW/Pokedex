@@ -1,0 +1,376 @@
+openapi: 3.0.3
+
+info:
+  title: Pokemon API
+  version: 1.0.0
+  description: API for retrieving Pokémon, abilities, moves, types and communicating with an AI assistant.
+
+servers:
+  - url: /api
+
+tags:
+  - name: Pokemon
+  - name: Ability
+  - name: Move
+  - name: Type
+  - name: Chat
+
+paths:
+  /pokemon:
+    get:
+      tags:
+        - Pokemon
+      summary: Get paginated Pokémon
+      operationId: getPokemon
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: A paginated list of Pokémon
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PokemonPage"
+
+  /pokemon/{identifier}:
+    get:
+      tags:
+        - Pokemon
+      summary: Get a Pokémon by id or name
+      operationId: getPokemonByIdentifier
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          description: Pokémon id or name
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pokémon found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pokemon"
+        "404":
+          description: Pokémon not found
+
+  /abilities:
+    get:
+      tags:
+        - Ability
+      summary: Get paginated abilities
+      operationId: getAbilities
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: A paginated list of abilities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AbilityPage"
+
+  /abilities/{identifier}:
+    get:
+      tags:
+        - Ability
+      summary: Get an ability by id or name
+      operationId: getAbilityByIdentifier
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          description: Ability id or name
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ability found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ability"
+        "404":
+          description: Ability not found
+
+  /moves:
+    get:
+      tags:
+        - Move
+      summary: Get paginated moves
+      operationId: getMoves
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: A paginated list of moves
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MovePage"
+
+  /moves/{identifier}:
+    get:
+      tags:
+        - Move
+      summary: Get a move by id or name
+      operationId: getMoveByIdentifier
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          description: Move id or name
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Move found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Move"
+        "404":
+          description: Move not found
+
+  /types:
+    get:
+      tags:
+        - Type
+      summary: Get paginated types
+      operationId: getTypes
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: A paginated list of types
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TypePage"
+
+  /types/{identifier}:
+    get:
+      tags:
+        - Type
+      summary: Get a type by id or name
+      operationId: getTypeByIdentifier
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          description: Type id or name
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Type found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Type"
+        "404":
+          description: Type not found
+
+  /chat:
+    post:
+      tags:
+        - Chat
+      summary: Send a message to the AI
+      operationId: chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Message"
+      responses:
+        "200":
+          description: AI response message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Maximum number of items to return
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+    Offset:
+      name: offset
+      in: query
+      required: false
+      description: Number of items to skip
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+
+  schemas:
+    Pokemon:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        height:
+          type: integer
+        order:
+          type: integer
+        abilities:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ability"
+        moves:
+          type: array
+          items:
+            $ref: "#/components/schemas/Move"
+        types:
+          type: array
+          items:
+            $ref: "#/components/schemas/Type"
+        description:
+          type: string
+        flavorText:
+          type: string
+        spriteUrl:
+          type: string
+          format: uri
+
+    Ability:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        effect:
+          type: string
+        flavorText:
+          type: string
+
+    Move:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          $ref: "#/components/schemas/Type"
+        accuracy:
+          type: integer
+        pp:
+          type: integer
+        priority:
+          type: integer
+        power:
+          type: integer
+        flavorText:
+          type: string
+
+    Type:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+
+    Message:
+      type: object
+      required:
+        - timestamp
+        - message
+        - author
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        message:
+          type: string
+        author:
+          $ref: "#/components/schemas/Author"
+
+    Author:
+      type: string
+      enum:
+        - user
+        - system
+        - ai
+
+    Pagination:
+      type: object
+      properties:
+        limit:
+          type: integer
+        offset:
+          type: integer
+        total:
+          type: integer
+
+    PokemonPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Pokemon"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    AbilityPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ability"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    MovePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Move"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    TypePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Type"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
