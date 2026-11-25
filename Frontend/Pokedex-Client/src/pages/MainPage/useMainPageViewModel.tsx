@@ -1,7 +1,9 @@
 import { Text } from "@chakra-ui/react";
 import type { ReactNode } from "react";
+import useSearch from "../../hooks/useSearch";
 
 const useMainPageViewModel = () => {
+    const searchMethod = useSearch();
     const titleLetters = ["P", "o" , "K", "é", "d", "E" , "x"];
 
     const middle = (titleLetters.length -1) / 2;
@@ -22,7 +24,7 @@ const useMainPageViewModel = () => {
     }) 
 
 
-    return {heading};
+    return {heading, searchMethod};
 }
 
 export default useMainPageViewModel;

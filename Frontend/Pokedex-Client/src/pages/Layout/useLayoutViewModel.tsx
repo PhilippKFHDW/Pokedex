@@ -1,12 +1,9 @@
 import { type ButtonProps, type IconButtonProps, type IconProps, type ImageProps} from "@chakra-ui/react";
 import type { NavbarProps } from "../../components/Navbar";
 import logo from "../../assets/logo.png"
+import useSearch from "../../hooks/useSearch";
 const useLayoutViewModel = () => {
-    
-    
-    const handleSearchSubmit = (input: string) => {
-        console.log(input);
-    }
+    const searchMethod = useSearch();
     
     var icon: ImageProps = {
         src: logo,
@@ -48,7 +45,7 @@ const useLayoutViewModel = () => {
         title: "Pokédex",
         iconImage: icon,
         buttons: [pokedexButton, typeButton],
-        searchMethod: handleSearchSubmit
+        searchMethod: searchMethod
 
     };
 

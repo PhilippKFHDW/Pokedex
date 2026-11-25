@@ -1,5 +1,5 @@
 import useMainPageViewModel from './useMainPageViewModel'
-import { Flex, Heading, Stack } from '@chakra-ui/react';
+import { Flex, Stack } from '@chakra-ui/react';
 import Search from '../../components/Search';
 
 const MainPage = () => {
@@ -7,7 +7,7 @@ const MainPage = () => {
   return (
     <Stack gap={10} align={"flex-start"} boxShadow={"md"} rounded={"md"} padding={50}>
         <Flex>{...vm.heading}</Flex>
-        <Search submit={() => {}}/>
+        <Search submit={vm.searchMethod}/>
     </Stack>
   )
 }

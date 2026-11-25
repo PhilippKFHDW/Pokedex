@@ -10,7 +10,7 @@ export interface NavbarProps {
 }
 
 const Navbar = ({icon,title,iconImage, buttons, searchMethod}: NavbarProps) => {
-
+    
   return (
     <Flex gap={3} marginX={1} boxShadow={"0px 4px 8px -2px rgba(0, 0, 0, 0.15)"} >
         <IconButton {...icon} >
