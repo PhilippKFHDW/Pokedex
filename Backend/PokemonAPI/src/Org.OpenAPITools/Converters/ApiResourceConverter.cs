@@ -96,42 +96,53 @@ namespace Org.OpenAPITools.Converters
         /// <returns></returns>
         public async Task<Models.Pokemon> ConvertAPIPokemonToPokemon(PokeApiNet.Pokemon apiPokemon)
         {
-            PokemonSpecies pokemonSpecies = await pokeApiClient.GetResourceAsync<PokemonSpecies>(apiPokemon.Name);
-            List<Models.Ability> ablities = new List<Models.Ability>();
-            List<Models.Move>   moves = new List<Models.Move>();
-            List<Models.Type> types = new List<Models.Type>();
-
-            foreach (var item in apiPokemon.Abilities)
+            try
             {
-                PokeApiNet.Ability apiAbility = await pokeApiClient.GetResourceAsync<PokeApiNet.Ability>(item.Ability.Name);
-                ablities.Add( await ConvertApiAbilityToAbility(apiAbility));
+                PokemonSpecies pokemonSpecies = await pokeApiClient.GetResourceAsync<PokemonSpecies>(apiPokemon.Name);
+                List<Models.Ability> ablities = new List<Models.Ability>();
+                List<Models.Move> moves = new List<Models.Move>();
+                List<Models.Type> types = new List<Models.Type>();
+
+                foreach (var item in apiPokemon.Abilities)
+                {
+                    PokeApiNet.Ability apiAbility = await pokeApiClient.GetResourceAsync<PokeApiNet.Ability>(item.Ability.Name);
+                    ablities.Add(await ConvertApiAbilityToAbility(apiAbility));
+                }
+
+                foreach (var item in apiPokemon.Moves)
+                {
+                    PokeApiNet.Move apiMove = await pokeApiClient.GetResourceAsync<PokeApiNet.Move>(item.Move.Name);
+                    moves.Add(await ConvertAPIMoveTOMove(apiMove));
+                }
+
+                foreach (var item in apiPokemon.Types)
+                {
+                    PokeApiNet.Type apiType = await pokeApiClient.GetResourceAsync<PokeApiNet.Type>(item.Type.Name);
+                    types.Add(await ConvertAPITypeToType(apiType));
+                }
+
+                string pokemonDesc = pokemonSpecies.Genera.Find(formDescription => formDescription.Language.Name == "en").Genus ?? "";
+                string pokemonflavor = pokemonSpecies.FlavorTextEntries.Find(entry => entry.Language.Name == "en").FlavorText ?? "";
+
+                return new Models.Pokemon
+                {
+                    Id = apiPokemon.Id,
+                    Name = apiPokemon.Name,
+                    Height = apiPokemon.Height,
+                    Order = apiPokemon.Order,
+                    Description = pokemonDesc,
+                    FlavorText =  pokemonflavor,
+                    SpriteUrl = apiPokemon.Sprites.FrontDefault,
+                    Abilities = ablities,
+                    Moves = moves,
+                    Types = types
+                };
             }
-
-            foreach (var item in apiPokemon.Moves)
+            catch (Exception ex)
             {
-                PokeApiNet.Move apiMove = await pokeApiClient.GetResourceAsync<PokeApiNet.Move>(item.Move.Name);
-                moves.Add(await ConvertAPIMoveTOMove(apiMove));
+
+                throw;
             }
-
-            foreach(var item in apiPokemon.Types)
-            {
-                PokeApiNet.Type apiType = await pokeApiClient.GetResourceAsync<PokeApiNet.Type>(item.Type.Name);
-                types.Add(await ConvertAPITypeToType(apiType));
-            }
-
-            return new Models.Pokemon
-            {
-                Id = apiPokemon.Id,
-                Name = apiPokemon.Name,
-                Height = apiPokemon.Height,
-                Order = apiPokemon.Order,
-                Description = pokemonSpecies.FormDescriptions.Find(formDescription => formDescription.Language.Name == "en").Description,
-                FlavorText = pokemonSpecies.FlavorTextEntries.Find(entry => entry.Language.Name == "en").FlavorText,
-                SpriteUrl = apiPokemon.Sprites.FrontDefault,
-                Abilities = ablities,
-                Moves = moves,
-                Types = types
-            };
         }
 
        

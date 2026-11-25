@@ -21,6 +21,7 @@ using Org.OpenAPITools.Attributes;
 using Org.OpenAPITools.Models;
 using System.Threading.Tasks;
 using PokeApiNet;
+using Org.OpenAPITools.Converters;
 
 namespace Org.OpenAPITools.Controllers
 { 
@@ -31,14 +32,17 @@ namespace Org.OpenAPITools.Controllers
     public class MoveApiController : ControllerBase
     {
         PokeApiClient pokeApiClient;
+        ApiResourceConverter apiResourceConverter;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="pokeApiClient"></param>
-        public MoveApiController(PokeApiClient pokeApiClient)
+        /// <param name="apiResourceConverter"></param>
+        public MoveApiController(PokeApiClient pokeApiClient, ApiResourceConverter apiResourceConverter)
         {
             this.pokeApiClient = pokeApiClient;
+            this.apiResourceConverter = apiResourceConverter;
         }
 
 
@@ -59,7 +63,7 @@ namespace Org.OpenAPITools.Controllers
             try
             {
                 PokeApiNet.Move apiMove = await pokeApiClient.GetResourceAsync<PokeApiNet.Move>(identifier);
-                Models.Move move = await ConvertAPIMoveTOMove(apiMove);
+                Models.Move move = await apiResourceConverter.ConvertAPIMoveTOMove(apiMove);
 
                 return Ok(move);
 
@@ -92,7 +96,7 @@ namespace Org.OpenAPITools.Controllers
                 {
                     PokeApiNet.Move apiMove = await pokeApiClient.GetResourceAsync<PokeApiNet.Move>(item.Name);
                     
-                    moves.Add(await ConvertAPIMoveTOMove(apiMove));
+                    moves.Add(await apiResourceConverter.ConvertAPIMoveTOMove(apiMove));
                 }
 
                 MovePage movePage = new MovePage();
