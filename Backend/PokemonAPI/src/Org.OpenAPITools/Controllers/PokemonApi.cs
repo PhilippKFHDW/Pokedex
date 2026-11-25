@@ -19,6 +19,8 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Org.OpenAPITools.Attributes;
 using Org.OpenAPITools.Models;
+using System.Threading.Tasks;
+using PokeApiNet;
 
 namespace Org.OpenAPITools.Controllers
 { 
@@ -28,6 +30,18 @@ namespace Org.OpenAPITools.Controllers
     [ApiController]
     public class PokemonApiController : ControllerBase
     { 
+
+        PokeApiClient pokeApiClient;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pokeApiClient"></param>
+        public PokemonApiController(PokeApiClient pokeApiClient)
+        {
+            this.pokeApiClient = pokeApiClient;
+        }
+
         /// <summary>
         /// Get paginated Pokémon
         /// </summary>
@@ -64,7 +78,7 @@ namespace Org.OpenAPITools.Controllers
         [Route("/api/pokemon/{identifier}")]
         [ValidateModelState]
         [SwaggerOperation("GetPokemonByIdentifier")]
-        [SwaggerResponse(statusCode: 200, type: typeof(Pokemon), description: "Pokémon found")]
+        [SwaggerResponse(statusCode: 200, type: typeof(Models.Pokemon), description: "Pokémon found")]
         public virtual IActionResult GetPokemonByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
         {
 
@@ -76,10 +90,12 @@ namespace Org.OpenAPITools.Controllers
             exampleJson = "{\r\n  \"id\" : 0,\r\n  \"name\" : \"name\",\r\n  \"height\" : 6,\r\n  \"order\" : 1,\r\n  \"abilities\" : [ {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"effect\" : \"effect\",\r\n    \"flavorText\" : \"flavorText\"\r\n  }, {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"effect\" : \"effect\",\r\n    \"flavorText\" : \"flavorText\"\r\n  } ],\r\n  \"moves\" : [ {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"type\" : {\r\n      \"id\" : 2,\r\n      \"name\" : \"name\"\r\n    },\r\n    \"accuracy\" : 7,\r\n    \"pp\" : 9,\r\n    \"priority\" : 3,\r\n    \"power\" : 2,\r\n    \"flavorText\" : \"flavorText\"\r\n  }, {\r\n    \"id\" : 5,\r\n    \"name\" : \"name\",\r\n    \"type\" : {\r\n      \"id\" : 2,\r\n      \"name\" : \"name\"\r\n    },\r\n    \"accuracy\" : 7,\r\n    \"pp\" : 9,\r\n    \"priority\" : 3,\r\n    \"power\" : 2,\r\n    \"flavorText\" : \"flavorText\"\r\n  } ],\r\n  \"types\" : [ {\r\n    \"id\" : 2,\r\n    \"name\" : \"name\"\r\n  }, {\r\n    \"id\" : 2,\r\n    \"name\" : \"name\"\r\n  } ],\r\n  \"description\" : \"description\",\r\n  \"flavorText\" : \"flavorText\",\r\n  \"spriteUrl\" : \"https://openapi-generator.tech\"\r\n}";
             
             var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<Pokemon>(exampleJson)
+            ? JsonConvert.DeserializeObject<Models.Pokemon>(exampleJson)
             : default;
             //TODO: Change the data returned
             return new ObjectResult(example);
         }
+
+       
     }
 }

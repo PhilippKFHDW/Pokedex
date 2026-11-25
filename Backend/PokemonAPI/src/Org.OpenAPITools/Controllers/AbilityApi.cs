@@ -56,7 +56,7 @@ namespace Org.OpenAPITools.Controllers
         {
             try
             {
-                NamedApiResourceList<PokeApiNet.Ability> apiAbilities = await pokeApiClient.GetNamedResourcePageAsync<PokeApiNet.Ability>(limit.Value, offset.Value); ;
+                NamedApiResourceList<PokeApiNet.Ability> apiAbilities = await pokeApiClient.GetNamedResourcePageAsync<PokeApiNet.Ability>(limit.Value, offset.Value); 
                 List<Models.Ability> abilities = new List<Models.Ability>();
 
                 foreach (var item in apiAbilities.Results)

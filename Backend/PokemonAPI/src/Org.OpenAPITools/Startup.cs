@@ -25,6 +25,7 @@ using Org.OpenAPITools.Filters;
 using Org.OpenAPITools.OpenApi;
 using Org.OpenAPITools.Formatters;
 using PokeApiNet;
+using Org.OpenAPITools.Converters;
 
 namespace Org.OpenAPITools
 {
@@ -101,8 +102,10 @@ namespace Org.OpenAPITools
                 });
                 services
                     .AddSwaggerGenNewtonsoftSupport();
-                services
-                    .AddSingleton<PokeApiClient>();
+            services
+                .AddSingleton<PokeApiClient>();
+            services
+                .AddSingleton<ApiResourceConverter>();
         }
 
         /// <summary>

@@ -19,6 +19,8 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Org.OpenAPITools.Attributes;
 using Org.OpenAPITools.Models;
+using System.Threading.Tasks;
+using PokeApiNet;
 
 namespace Org.OpenAPITools.Controllers
 { 
@@ -28,6 +30,19 @@ namespace Org.OpenAPITools.Controllers
     [ApiController]
     public class TypeApiController : ControllerBase
     { 
+
+
+        PokeApiClient pokeApiClient;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pokeApiClient"></param>
+        public TypeApiController(PokeApiClient pokeApiClient)
+        {
+            this.pokeApiClient = pokeApiClient;
+        }
+
         /// <summary>
         /// Get a type by id or name
         /// </summary>
@@ -39,21 +54,20 @@ namespace Org.OpenAPITools.Controllers
         [ValidateModelState]
         [SwaggerOperation("GetTypeByIdentifier")]
         [SwaggerResponse(statusCode: 200, type: typeof(Org.OpenAPITools.Models.Type), description: "Type found")]
-        public virtual IActionResult GetTypeByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
+        public virtual async Task<IActionResult> GetTypeByIdentifier([FromRoute (Name = "identifier")][Required]string identifier)
         {
+            try
+            {
+                PokeApiNet.Type apiType = await pokeApiClient.GetResourceAsync<PokeApiNet.Type>(identifier);
+                Models.Type type = await ConvertAPITypeToType(apiType);
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default);
-            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(404);
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"id\" : 2,\r\n  \"name\" : \"name\"\r\n}";
+                return Ok(type);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
             
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<Org.OpenAPITools.Models.Type>(exampleJson)
-            : default;
-            //TODO: Change the data returned
-            return new ObjectResult(example);
         }
 
         /// <summary>
@@ -67,19 +81,28 @@ namespace Org.OpenAPITools.Controllers
         [ValidateModelState]
         [SwaggerOperation("GetTypes")]
         [SwaggerResponse(statusCode: 200, type: typeof(TypePage), description: "A paginated list of types")]
-        public virtual IActionResult GetTypes([FromQuery (Name = "limit")][Range(1, 100)]int? limit, [FromQuery (Name = "offset")]int? offset)
+        public virtual async Task<IActionResult> GetTypes([FromQuery (Name = "limit")][Range(1, 100)]int? limit = 20, [FromQuery (Name = "offset")]int? offset = 0)
         {
+            NamedApiResourceList<PokeApiNet.Type> apiTypes = await pokeApiClient.GetNamedResourcePageAsync<PokeApiNet.Type>(limit.Value, offset.Value);
+            List<Models.Type> types = new List<Models.Type>();
+            foreach (var item in apiTypes.Results)
+            {
+                PokeApiNet.Type apiType = await pokeApiClient.GetResourceAsync<PokeApiNet.Type>(item.Name);
+                types.Add(await ConvertAPITypeToType(apiType));
+                
+            }
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default);
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"items\" : [ {\r\n    \"id\" : 2,\r\n    \"name\" : \"name\"\r\n  }, {\r\n    \"id\" : 2,\r\n    \"name\" : \"name\"\r\n  } ],\r\n  \"pagination\" : {\r\n    \"limit\" : 4,\r\n    \"offset\" : 7,\r\n    \"total\" : 1\r\n  }\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<TypePage>(exampleJson)
-            : default;
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+            TypePage typePage = new TypePage
+            {
+                Items = types,
+                Pagination = new Pagination { Total = apiTypes.Count, Limit = limit.Value, Offset = offset.Value + limit.Value }
+            };
+
+            return Ok(typePage);
+
+           
         }
+
+        
     }
 }
