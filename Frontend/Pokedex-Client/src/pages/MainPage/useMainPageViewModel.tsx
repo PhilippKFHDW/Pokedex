@@ -1,5 +1,4 @@
 import { Text } from "@chakra-ui/react";
-import type { ReactNode } from "react";
 import useSearch from "../../hooks/useSearch";
 
 const useMainPageViewModel = () => {

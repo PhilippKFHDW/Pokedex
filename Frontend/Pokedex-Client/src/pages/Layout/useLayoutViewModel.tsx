@@ -1,4 +1,4 @@
-import { type ButtonProps, type IconButtonProps, type IconProps, type ImageProps} from "@chakra-ui/react";
+import { type ButtonProps, type IconButtonProps, type ImageProps} from "@chakra-ui/react";
 import type { NavbarProps } from "../../components/Navbar";
 import logo from "../../assets/logo.png"
 import useSearch from "../../hooks/useSearch";

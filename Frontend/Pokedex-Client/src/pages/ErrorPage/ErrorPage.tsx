@@ -1,9 +1,17 @@
+import { AbsoluteCenter, Stack } from "@chakra-ui/react";
+
 import useErrorPageViewModel from "./useErrorPageViewModel"
 
 const ErrorPage = () => {
     const vm = useErrorPageViewModel();
   return (
-    <div>ErrorPage</div>
+    <AbsoluteCenter>
+    <Stack gap={10} align={"flex-start"} boxShadow={"md"} rounded={"md"} padding={50}>
+        {vm.message}
+        {vm.button}
+    </Stack>
+
+    </AbsoluteCenter>
   )
 }
 
