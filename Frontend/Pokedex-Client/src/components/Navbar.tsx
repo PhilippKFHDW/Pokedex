@@ -1,5 +1,4 @@
-import { Button, Flex, Heading, Icon, IconButton, Image, Spacer, type ButtonProps, type IconButtonProps, type ImageProps} from '@chakra-ui/react'
-import  { type ReactNode } from 'react'
+import { Button, Flex, Heading,  IconButton, Image, Spacer, type ButtonProps, type IconButtonProps, type ImageProps} from '@chakra-ui/react'
 import Search from './Search'
 
 export interface NavbarProps {
@@ -18,7 +17,7 @@ const Navbar = ({icon,title,iconImage, buttons, searchMethod}: NavbarProps) => {
             <Image {...iconImage}/>
             <Heading color={'teal.300'} margin={1} alignSelf={'center'}>{title}</Heading>
         </IconButton>
-        {buttons.map(item => <Button {...item}>{item.name}</Button>)}
+        {buttons.map(item => <Button key={item.name} {...item}>{item.name}</Button>)}
         <Spacer/>
         <Search submit={searchMethod}/>
     </Flex>
