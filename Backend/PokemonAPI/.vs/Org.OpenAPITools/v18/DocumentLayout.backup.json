@@ -3,16 +3,44 @@
   "WorkspaceRootPath": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\converters\\apiresourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\converters\\apiresourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\pokemonapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\pokemonapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\moveapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\moveapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\authentication\\apiauthentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\authentication\\apiauthentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\converters\\apiresourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\converters\\apiresourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\openapi\\typeextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\openapi\\typeextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\abilityapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\abilityapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\wwwroot\\openapi-original.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\wwwroot\\openapi-original.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\pokemonapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\pokemonapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\typeapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -21,30 +49,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\chatapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\chatapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\controllers\\abilityapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\controllers\\abilityapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\authentication\\apiauthentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\authentication\\apiauthentication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\wwwroot\\openapi-original.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\wwwroot\\openapi-original.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|solutionrelative:src\\org.openapitools\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E7D5B5EC-E165-427F-B16A-31DD23140D55}|src\\Org.OpenAPITools\\Org.OpenAPITools.csproj|d:\\fhdw\\pokedex\\backend\\pokemonapi\\src\\org.openapitools\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -71,19 +75,97 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Startup.cs",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Startup.cs",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Startup.cs",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\Startup.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAswIgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T10:15:33.427Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Program.cs",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Program.cs",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Program.cs",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\Program.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T11:17:08.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "ApiResourceConverter.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Converters\\ApiResourceConverter.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Converters\\ApiResourceConverter.cs",
               "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Converters\\ApiResourceConverter.cs",
               "RelativeToolTip": "src\\Org.OpenAPITools\\Converters\\ApiResourceConverter.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAAAIQAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAYwAoAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T14:59:06.443Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ApiAuthentication.cs",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T13:28:07.85Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MoveApi.cs",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAAAD4AAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T10:12:24.735Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "TypeExtensions.cs",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\OpenApi\\TypeExtensions.cs",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\OpenApi\\TypeExtensions.cs",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\OpenApi\\TypeExtensions.cs",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\OpenApi\\TypeExtensions.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T16:42:55.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "openapi-original.json",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-24T10:11:40.238Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "AbilityApi.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\AbilityApi.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\AbilityApi.cs",
@@ -96,44 +178,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "openapi-original.json",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\wwwroot\\openapi-original.json",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Properties\\launchSettings.json",
+              "RelativeToolTip": "src\\Org.OpenAPITools\\Properties\\launchSettings.json",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwBMAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-24T10:11:40.238Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MoveApi.cs",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\Controllers\\MoveApi.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAqwD4AAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:12:24.735Z",
+              "WhenOpened": "2026-11-24T11:18:00.523Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Startup.cs",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Startup.cs",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Startup.cs",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Startup.cs",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\Startup.cs",
-              "ViewState": "AgIAAFYAAAAAAAAAAADwv2kAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:15:33.427Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
               "Title": "PokemonApi.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\PokemonApi.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\PokemonApi.cs",
@@ -141,36 +199,11 @@
               "RelativeToolTip": "src\\Org.OpenAPITools\\Controllers\\PokemonApi.cs",
               "ViewState": "AgIAAD8AAAAAAAAAAAAIwFsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:12:21.665Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Properties\\launchSettings.json",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Properties\\launchSettings.json",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-24T11:18:00.523Z"
+              "WhenOpened": "2026-11-24T10:12:21.665Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Program.cs",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Program.cs",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Program.cs",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T11:17:08.257Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "TypeApi.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\TypeApi.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\TypeApi.cs",
@@ -178,12 +211,11 @@
               "RelativeToolTip": "src\\Org.OpenAPITools\\Controllers\\TypeApi.cs",
               "ViewState": "AgIAAEoAAAAAAAAAAAAIwGYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T09:56:31.185Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T09:56:31.185Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 11,
               "Title": "ChatApi.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Controllers\\ChatApi.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Controllers\\ChatApi.cs",
@@ -191,24 +223,11 @@
               "RelativeToolTip": "src\\Org.OpenAPITools\\Controllers\\ChatApi.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T13:28:33.737Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T13:28:33.737Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ApiAuthentication.cs",
-              "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
-              "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
-              "ToolTip": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
-              "RelativeToolTip": "src\\Org.OpenAPITools\\Authentication\\ApiAuthentication.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T13:28:07.85Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "index.html",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\wwwroot\\index.html",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\wwwroot\\index.html",
@@ -220,7 +239,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "InputFormatterStream.cs",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Formatters\\InputFormatterStream.cs",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Formatters\\InputFormatterStream.cs",
@@ -232,7 +251,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "Dockerfile",
               "DocumentMoniker": "D:\\FHDW\\Pokedex\\Backend\\PokemonAPI\\src\\Org.OpenAPITools\\Dockerfile",
               "RelativeDocumentMoniker": "src\\Org.OpenAPITools\\Dockerfile",

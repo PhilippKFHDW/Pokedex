@@ -3,9 +3,21 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import APIService from './services/api-Service'
 
 function App() {
   const [count, setCount] = useState(0)
+
+  try {
+    APIService.instance.typeApi.getTypeByIdentifier("1")
+    .then(result => {
+      console.log(result);
+    });
+    
+  } catch (error) {
+    console.log(error);
+  }
+
 
   return (
     <>

@@ -106,6 +106,16 @@ namespace Org.OpenAPITools
                 .AddSingleton<PokeApiClient>();
             services
                 .AddSingleton<ApiResourceConverter>();
+            services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend", policy =>
+                {
+                    policy
+                        .WithOrigins("http://localhost:5173")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
         }
 
         /// <summary>
@@ -124,7 +134,7 @@ namespace Org.OpenAPITools
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection();
             app.UseDefaultFiles();
             app.UseStaticFiles();
             app.UseSwagger(c =>
@@ -142,6 +152,7 @@ namespace Org.OpenAPITools
                     // c.SwaggerEndpoint("/openapi-original.json", "Pokemon API Original");
                 });
             app.UseRouting();
+            app.UseCors("AllowFrontend");
             app.UseEndpoints(endpoints =>
                 {
                     endpoints.MapControllers();
