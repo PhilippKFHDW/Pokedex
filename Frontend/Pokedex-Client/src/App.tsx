@@ -3,21 +3,19 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
-import APIService from './services/api-Service'
+import useData from './hooks/useData'
+import { APIToggle } from './types/RequestConfig'
 
 function App() {
   const [count, setCount] = useState(0)
+  const {data, error , isLoading} = useData({apiToggle: APIToggle.PokemonApi, requestId: "1", request: "1"});
 
-  try {
-    APIService.instance.typeApi.getTypeByIdentifier("1")
-    .then(result => {
-      console.log(result);
-    });
-    
-  } catch (error) {
-    console.log(error);
+  if(isLoading) {
+    return <></>
   }
 
+  console.log(data?.data);
+  
 
   return (
     <>
