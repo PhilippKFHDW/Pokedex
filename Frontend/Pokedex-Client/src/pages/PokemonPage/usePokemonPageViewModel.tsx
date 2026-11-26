@@ -1,0 +1,97 @@
+import { useNavigate, useParams } from "react-router-dom";
+import useData from "../../hooks/useData";
+import { APIToggle } from "../../types/RequestConfig";
+import { toaster } from "../../components/ui/toaster";
+import { useEffect } from "react";
+import type { Pokemon } from "../../api";
+import capitalize from "../../utils/capitalize";
+import { Box, Center, Flex, Image, Spacer, Text } from "@chakra-ui/react";
+import { pokemonTypeMap, type PokemonType } from "../../utils/pokemonTypeMap";
+const usePokemonPageViemodel = () => {
+    const {input} = useParams();
+    const navigate =useNavigate();
+    const {data, error, isLoading = true} = useData({apiToggle: APIToggle.PokemonApi, 
+        requestId: input ?? "", request: input, holdingTimeInMinute: 60});
+
+        
+        
+    
+    useEffect (() => {
+        if(error) {
+            navigate("/")
+            toaster.create({
+                title: "Error!",
+                description: "Pokémon not found",
+                type: "error"
+            })
+        }
+    }, [error])
+    
+    const pokemon = data?.data as Pokemon;
+    const header = "Nr. " + (pokemon?.id ?? "") + " / " + (pokemon?.name ? capitalize(pokemon?.name) : "");
+    
+    var abilities;
+    if(pokemon?.abilities) {
+        abilities = pokemon.abilities?.length > 0 ? 
+        pokemon.abilities?.map((ability, index) => {
+            return <Text textAlign={"center"} key={index}>
+                {capitalize(ability.name)}
+            </Text>
+        })
+        : <></>
+    }
+    else {
+        abilities = <></>
+    }
+
+    var types;
+
+    if(pokemon?.types) {
+        types = pokemon.types?.length > 0 ? 
+        pokemon.types?.map((type, index) => {
+            return (
+                <Flex gap={1}>
+                    <Text textAlign={"center"} key={index}>
+                        {capitalize(type.name)} 
+                    </Text>
+                    <Image src={pokemonTypeMap[type.name as PokemonType]} w={6}/>
+                </Flex>
+            );
+        })
+        : <></>
+    }
+    else {
+        types = <></>
+    }
+
+    var moves;
+
+    if(pokemon?.moves) {
+        moves = pokemon.moves.map((move, index) => {
+            return (
+            <Flex height={50} align={"center"} boxShadow={"xs"} gap={1} key={index}>
+                <Image src={pokemonTypeMap[move.type?.name as PokemonType]} w={6} marginLeft={1}/>
+                <Text >
+                    {capitalize(move.name)}
+                </Text>
+                <Spacer/>
+                <Text marginRight={5}>
+                    Power {move.power}
+                </Text>
+            </Flex>
+            );
+            
+            
+        })
+    }
+    else {
+        moves = <></>
+    }
+    
+    var formattedHeight;
+    pokemon?.height ? formattedHeight = `${(pokemon.height / 10).toFixed(1)} m` : "";
+
+    return {header, abilities, types, moves, formattedHeight, pokemon, isLoading}
+}
+
+export default usePokemonPageViemodel;

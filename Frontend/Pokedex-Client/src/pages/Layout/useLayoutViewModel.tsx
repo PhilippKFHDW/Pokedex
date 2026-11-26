@@ -2,9 +2,11 @@ import { type ButtonProps, type IconButtonProps, type ImageProps} from "@chakra-
 import type { NavbarProps } from "../../components/Navbar";
 import logo from "../../assets/logo.png"
 import useSearch from "../../hooks/useSearch";
+import { useNavigate } from "react-router-dom";
+
 const useLayoutViewModel = () => {
     const searchMethod = useSearch();
-    
+    const navigate = useNavigate();
     var icon: ImageProps = {
         src: logo,
         alt:"logo",
@@ -35,8 +37,8 @@ const useLayoutViewModel = () => {
         colorPalette: "teal",
         margin: 1,
         padding: 2,
-        onClick: () => {console.log("Main");
-        }
+        onClick: () => navigate("/")
+        
     }
     
     const navbarprops: NavbarProps = 

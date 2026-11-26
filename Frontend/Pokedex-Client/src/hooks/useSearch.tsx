@@ -6,7 +6,7 @@ const useSearch = () => {
     return async (
         input: string
     ) => {
-        navigate("/pokemon", {state: input});
+        navigate(`/pokemon/${input}`);
     }
 }
 
