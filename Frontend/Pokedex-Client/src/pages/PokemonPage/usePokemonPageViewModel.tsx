@@ -3,9 +3,9 @@ import useData from "../../hooks/useData";
 import { APIToggle } from "../../types/RequestConfig";
 import { toaster } from "../../components/ui/toaster";
 import { useEffect } from "react";
-import type { Pokemon } from "../../api";
+import type { Move, Pokemon } from "../../api";
 import capitalize from "../../utils/capitalize";
-import { Box, Center, Flex, Image, Spacer, Text, type IconButtonProps } from "@chakra-ui/react";
+import { Box, Button, Center, Flex, Image, Spacer, Text, type IconButtonProps } from "@chakra-ui/react";
 import { pokemonTypeMap, type PokemonType } from "../../utils/pokemonTypeMap";
 import { useChat } from "../../hooks/useChat";
 import vs from "../../assets/vs.png";
@@ -41,6 +41,15 @@ const usePokemonPageViemodel = () => {
 
         openChat({
             context: context
+        })
+    }
+
+    const showMoveInformation = (move: Move) => {
+        navigate("/move" , {
+            state: {
+                move: move,
+                pokemonName: pokemon.name
+            }
         })
     }
 
@@ -83,16 +92,19 @@ const usePokemonPageViemodel = () => {
     if(pokemon?.moves) {
         moves = pokemon.moves.map((move, index) => {
             return (
-            <Flex height={50} align={"center"} boxShadow={"xs"} gap={1} key={index}>
-                <Image src={pokemonTypeMap[move.type?.name as PokemonType]} w={6} marginLeft={1}/>
-                <Text >
-                    {capitalize(move.name)}
-                </Text>
-                <Spacer/>
-                <Text marginRight={5}>
-                    Power {move.power}
-                </Text>
-            </Flex>
+            <Button variant={"subtle"} onClick={() => showMoveInformation(move)} height={50} boxShadow={"xs"} key={index}>
+                <Flex gap={1} justify={"center"} align={"start"} width={"100%"} flexShrink={0}>
+                    <Image src={pokemonTypeMap[move.type?.name as PokemonType]} w={5} marginLeft={0}/>
+                    <Text >
+                        {capitalize(move.name)}
+                    </Text>
+                    <Spacer/>
+                    <Text marginRight={0}>
+                        Power {move.power}
+                    </Text>
+                 </Flex>
+            </Button>
+           
             );
             
             

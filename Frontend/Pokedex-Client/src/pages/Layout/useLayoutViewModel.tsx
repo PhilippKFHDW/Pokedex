@@ -3,6 +3,7 @@ import type { NavbarProps } from "../../components/Navbar";
 import logo from "../../assets/logo.png"
 import useSearch from "../../hooks/useSearch";
 import { useNavigate } from "react-router-dom";
+import usePokemonFilter from "../../hooks/usePokemonFilter";
 
 const useLayoutViewModel = () => {
     const searchMethod = useSearch();
@@ -14,6 +15,7 @@ const useLayoutViewModel = () => {
         objectFit: "contain"
     } 
     
+    const result = usePokemonFilter("");
     
     const pokedexButton : ButtonProps = {
         name: "Pokémon",
