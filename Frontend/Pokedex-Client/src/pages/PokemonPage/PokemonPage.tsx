@@ -1,11 +1,12 @@
 import React from 'react'
 import usePokemonPageViemodel from './usePokemonPageViewModel'
 import Loading from '../../components/Loading'
-import { Box, Center, Flex, Grid, GridItem, Heading, Image, Stack, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, Center, Flex, Grid, GridItem, Heading, IconButton, Image, Stack, Text, VStack } from '@chakra-ui/react'
+import { useChat } from '../../hooks/useChat'
 
 const PokemonPage = () => {
     const vm = usePokemonPageViemodel()
-
+   
     if(vm.isLoading) return <Loading/>
 
   return (
@@ -112,6 +113,16 @@ const PokemonPage = () => {
                 </VStack>
 
             </Box>
+        </GridItem>
+        <GridItem rowStart={4} colStart={5} rowSpan={2}>
+             <Flex
+          justify="center"
+          align="center"
+          w="100%"
+          h="100%"
+        >
+            <IconButton {...vm.iconButtonProps}/>
+        </Flex>
         </GridItem>
     </Grid>
   )

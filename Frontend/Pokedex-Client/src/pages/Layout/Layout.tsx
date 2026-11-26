@@ -3,6 +3,7 @@ import useLayoutViewModel from "./useLayoutViewModel"
 import Navbar from "../../components/Navbar";
 import { AbsoluteCenter } from "@chakra-ui/react";
 import { Toaster } from "../../components/ui/toaster";
+import { ChatProvider } from "../../components/ChatProvider/ChatProvider";
 
 const Layout = () => {
     const vm = useLayoutViewModel();
@@ -10,7 +11,9 @@ const Layout = () => {
     <>
         <Navbar {...vm.navbarprops}/>
         <AbsoluteCenter marginTop={1}>
-            <Outlet/>
+            <ChatProvider>
+                <Outlet/>
+            </ChatProvider>
         </AbsoluteCenter>
         <Toaster/>
     </>

@@ -5,10 +5,14 @@ import { toaster } from "../../components/ui/toaster";
 import { useEffect } from "react";
 import type { Pokemon } from "../../api";
 import capitalize from "../../utils/capitalize";
-import { Box, Center, Flex, Image, Spacer, Text } from "@chakra-ui/react";
+import { Box, Center, Flex, Image, Spacer, Text, type IconButtonProps } from "@chakra-ui/react";
 import { pokemonTypeMap, type PokemonType } from "../../utils/pokemonTypeMap";
+import { useChat } from "../../hooks/useChat";
+import vs from "../../assets/vs.png";
+
 const usePokemonPageViemodel = () => {
     const {input} = useParams();
+    const { openChat } = useChat();
     const navigate =useNavigate();
     const {data, error, isLoading = true} = useData({apiToggle: APIToggle.PokemonApi, 
         requestId: input ?? "", request: input, holdingTimeInMinute: 60});
@@ -26,10 +30,20 @@ const usePokemonPageViemodel = () => {
             })
         }
     }, [error])
+
+
     
     const pokemon = data?.data as Pokemon;
     const header = "Nr. " + (pokemon?.id ?? "") + " / " + (pokemon?.name ? capitalize(pokemon?.name) : "");
     
+    const howToBattleChat = () => {
+        const context: string = `What is the best way to battle against the Pokemon ${capitalize(pokemon.name)}`
+
+        openChat({
+            context: ""
+        })
+    }
+
     var abilities;
     if(pokemon?.abilities) {
         abilities = pokemon.abilities?.length > 0 ? 
@@ -91,7 +105,15 @@ const usePokemonPageViemodel = () => {
     var formattedHeight;
     pokemon?.height ? formattedHeight = `${(pokemon.height / 10).toFixed(1)} m` : "";
 
-    return {header, abilities, types, moves, formattedHeight, pokemon, isLoading}
+    const iconButtonProps: IconButtonProps = {
+        children: <Image src={vs} alt="logo" boxSize={64} objectFit = "contain" />,
+        onClick: howToBattleChat,
+        boxSize: "100px",
+        background: "transparent",
+        variant: "subtle"
+    } 
+
+    return {header, abilities, types, moves, formattedHeight, pokemon, isLoading, iconButtonProps}
 }
 
 export default usePokemonPageViemodel;
