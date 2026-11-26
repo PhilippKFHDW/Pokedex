@@ -19,6 +19,8 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using Newtonsoft.Json;
 using Org.OpenAPITools.Attributes;
 using Org.OpenAPITools.Models;
+using System.Threading.Tasks;
+using Org.OpenAPITools.services;
 
 namespace Org.OpenAPITools.Controllers
 { 
@@ -28,6 +30,18 @@ namespace Org.OpenAPITools.Controllers
     [ApiController]
     public class ChatApiController : ControllerBase
     { 
+        private ChatService chatService;
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="chatService"></param>
+        public ChatApiController(ChatService chatService)
+        {
+            this.chatService = chatService;
+        }
+
         /// <summary>
         /// Send a message to the AI
         /// </summary>
@@ -39,19 +53,24 @@ namespace Org.OpenAPITools.Controllers
         [ValidateModelState]
         [SwaggerOperation("Chat")]
         [SwaggerResponse(statusCode: 200, type: typeof(Message), description: "AI response message")]
-        public virtual IActionResult Chat([FromBody]Message message)
+        public virtual async Task<IActionResult> Chat([FromBody]Message message)
         {
+            try
+            {
+                string reuslt = await chatService.SendMessageAsync(message.VarMessage);
 
-            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
-            // return StatusCode(200, default);
-            string exampleJson = null;
-            exampleJson = "{\r\n  \"timestamp\" : \"2000-01-23T04:56:07.000+00:00\",\r\n  \"message\" : \"message\",\r\n  \"author\" : \"user\"\r\n}";
-            
-            var example = exampleJson != null
-            ? JsonConvert.DeserializeObject<Message>(exampleJson)
-            : default;
-            //TODO: Change the data returned
-            return new ObjectResult(example);
+                return Ok(new Message()
+                {
+                    Author = Author.AiEnum,
+                    Timestamp = DateTime.Now,
+                    VarMessage = reuslt
+                });
+            }
+            catch (Exception ex)
+            {
+
+                return StatusCode(500, ex.Message);
+            }
         }
     }
 }

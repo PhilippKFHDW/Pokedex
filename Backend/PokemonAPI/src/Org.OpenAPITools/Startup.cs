@@ -26,6 +26,7 @@ using Org.OpenAPITools.OpenApi;
 using Org.OpenAPITools.Formatters;
 using PokeApiNet;
 using Org.OpenAPITools.Converters;
+using Org.OpenAPITools.services;
 
 namespace Org.OpenAPITools
 {
@@ -106,6 +107,7 @@ namespace Org.OpenAPITools
                 .AddSingleton<PokeApiClient>();
             services
                 .AddSingleton<ApiResourceConverter>();
+            services.AddScoped<ChatService>();
             services.AddCors(options =>
             {
                 options.AddPolicy("AllowFrontend", policy =>

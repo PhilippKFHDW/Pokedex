@@ -86,6 +86,7 @@ const PokemonPage = () => {
                         {vm.types}
                     </Flex>
                 </Box>
+                
                 <Box  boxShadow={"md"} rounded={"md"} w={"1/1"} height={50}>
                     <Flex gap={5}
                         w="100%"
