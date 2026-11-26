@@ -40,7 +40,7 @@ const usePokemonPageViemodel = () => {
         const context: string = `What is the best way to battle against the Pokemon ${capitalize(pokemon.name)}`
 
         openChat({
-            context: ""
+            context: context
         })
     }
 
