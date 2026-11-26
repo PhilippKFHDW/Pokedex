@@ -1,5 +1,5 @@
 import type { Move } from '../api'
-import { Card, Button, Stack, Field, Flex, Text, Spacer, Icon, Image } from '@chakra-ui/react';
+import { Card, Button, Stack, Field, Flex, Text, Spacer, Image } from '@chakra-ui/react';
 import capitalize from '../utils/capitalize';
 import { pokemonTypeMap, type PokemonType } from '../utils/pokemonTypeMap';
 

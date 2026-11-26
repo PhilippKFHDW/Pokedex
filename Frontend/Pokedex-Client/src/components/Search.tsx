@@ -1,7 +1,6 @@
 import { InputGroup, Input, Box } from '@chakra-ui/react';
 import { useState } from 'react';
 import { LuSearch } from 'react-icons/lu';
-import usePokemonFilter from '../hooks/usePokemonFilter';
 import FilterdSuggestions from './FilterdSuggestions';
 
 interface SearchProps {
@@ -16,6 +15,10 @@ const Search = ({submit} : SearchProps) => {
         submit(input);
    }
 
+   const handleFilterSubmit = (input: string) => {
+        setInput("");
+        submit(input);
+   }
 
   return (
     <Box position={"relative"} width={"100%"} flex={1} alignSelf={"center"}>
@@ -23,7 +26,7 @@ const Search = ({submit} : SearchProps) => {
             <Input type='text' placeholder='Search' value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleSubmit}/>
         </InputGroup>
         {
-            input ? <FilterdSuggestions input={input} onClick={submit}/> : <></>
+            input ? <FilterdSuggestions input={input} onClick={handleFilterSubmit}/> : <></>
         } 
     </Box>
     

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import pokemonList from "../assets/pokemon.txt?raw"
 
 

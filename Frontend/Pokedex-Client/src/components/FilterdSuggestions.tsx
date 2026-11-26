@@ -1,5 +1,4 @@
 import { VStack, Box, Text } from '@chakra-ui/react';
-import React from 'react'
 import usePokemonFilter from '../hooks/usePokemonFilter';
 
 interface FilterdSuggestionsProps {

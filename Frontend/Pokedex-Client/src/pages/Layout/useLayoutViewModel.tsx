@@ -1,9 +1,8 @@
-import { type ButtonProps, type IconButtonProps, type ImageProps} from "@chakra-ui/react";
+import { type IconButtonProps, type ImageProps} from "@chakra-ui/react";
 import type { NavbarProps } from "../../components/Navbar";
 import logo from "../../assets/logo.png"
 import useSearch from "../../hooks/useSearch";
 import { useNavigate } from "react-router-dom";
-import usePokemonFilter from "../../hooks/usePokemonFilter";
 
 const useLayoutViewModel = () => {
     const searchMethod = useSearch();
@@ -16,21 +15,21 @@ const useLayoutViewModel = () => {
     } 
     
     
-    const pokedexButton : ButtonProps = {
-        name: "Pokémon",
-        variant: "ghost",
-        colorPalette: "teal",
-        margin: 1,
-        onClick: () => {console.log("Pokemon");}
-    }
+    // const pokedexButton : ButtonProps = {
+    //     name: "Pokémon",
+    //     variant: "ghost",
+    //     colorPalette: "teal",
+    //     margin: 1,
+    //     onClick: () => {console.log("Pokemon");}
+    // }
 
-    const typeButton : ButtonProps = {
-        name: "Types",
-        variant: "ghost",
-        colorPalette: "teal",
-        margin: 1,
-        onClick: () => {console.log("type");}
-    }
+    // const typeButton : ButtonProps = {
+    //     name: "Types",
+    //     variant: "ghost",
+    //     colorPalette: "teal",
+    //     margin: 1,
+    //     onClick: () => {console.log("type");}
+    // }
 
     const iconButton : IconButtonProps = {
         name: "Logo",
@@ -47,7 +46,7 @@ const useLayoutViewModel = () => {
         icon: iconButton,
         title: "Pokédex",
         iconImage: icon,
-        buttons: [pokedexButton, typeButton],
+        buttons: [/*pokedexButton, typeButton*/],
         searchMethod: searchMethod
 
     };

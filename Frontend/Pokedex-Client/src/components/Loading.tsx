@@ -1,4 +1,4 @@
-import { AbsoluteCenter, Spinner, Stack, Text } from '@chakra-ui/react'
+import { AbsoluteCenter, Spinner, Stack } from '@chakra-ui/react'
 
 const Loading = () => {
   return (

@@ -5,7 +5,7 @@ import { toaster } from "../../components/ui/toaster";
 import { useEffect } from "react";
 import type { Move, Pokemon } from "../../api";
 import capitalize from "../../utils/capitalize";
-import { Box, Button, Center, Flex, Image, Spacer, Text, type IconButtonProps } from "@chakra-ui/react";
+import { Button, Flex, Image, Spacer, Text, type IconButtonProps } from "@chakra-ui/react";
 import { pokemonTypeMap, type PokemonType } from "../../utils/pokemonTypeMap";
 import { useChat } from "../../hooks/useChat";
 import vs from "../../assets/vs.png";

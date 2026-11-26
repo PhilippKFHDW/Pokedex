@@ -1,8 +1,6 @@
-import React from 'react'
 import usePokemonPageViemodel from './usePokemonPageViewModel'
 import Loading from '../../components/Loading'
-import { Box, Button, Center, Flex, Grid, GridItem, Heading, IconButton, Image, Stack, Text, VStack } from '@chakra-ui/react'
-import { useChat } from '../../hooks/useChat'
+import { Box, Flex, Grid, GridItem, IconButton, Image, Stack, Text, VStack } from '@chakra-ui/react'
 
 const PokemonPage = () => {
     const vm = usePokemonPageViemodel()
