@@ -1,4 +1,4 @@
-import { InputGroup, Input } from '@chakra-ui/react';
+import { InputGroup, Input, Box } from '@chakra-ui/react';
 import { useState } from 'react';
 import { LuSearch } from 'react-icons/lu';
 import usePokemonFilter from '../hooks/usePokemonFilter';
@@ -18,14 +18,14 @@ const Search = ({submit} : SearchProps) => {
 
 
   return (
-    <>
-        <InputGroup flex={1} startElement={<LuSearch/>}>
+    <Box position={"relative"} width={"100%"} flex={1} alignSelf={"center"}>
+        <InputGroup startElement={<LuSearch/>}>
             <Input type='text' placeholder='Search' value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleSubmit}/>
         </InputGroup>
         {
             input ? <FilterdSuggestions input={input} onClick={submit}/> : <></>
         } 
-    </>
+    </Box>
     
   )
 }

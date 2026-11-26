@@ -19,9 +19,9 @@ const FilterdSuggestions = ({input, onClick} : FilterdSuggestionsProps) => {
             width="100%"
             gap={0}
             align="stretch"
-            bg="white"
+            bg="transparent"
             border="1px solid"
-            borderColor="gray.200"
+            borderColor="transparent"
             borderRadius="md"
             boxShadow="md"
             zIndex={1000}
@@ -32,7 +32,7 @@ const FilterdSuggestions = ({input, onClick} : FilterdSuggestionsProps) => {
             px={3}
             py={2}
             cursor="pointer"
-            _hover={{ bg: "gray.100" }}
+            _hover={{ bg: "teal.100", color: "black" }}
             onClick={() => onClick(name)}
           >
             <Text>{name}</Text>

@@ -15,7 +15,6 @@ const useLayoutViewModel = () => {
         objectFit: "contain"
     } 
     
-    const result = usePokemonFilter("");
     
     const pokedexButton : ButtonProps = {
         name: "Pokémon",
