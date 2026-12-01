@@ -1,32 +1,39 @@
 # AI Engineering Journal
-Dokumentation und Reflextion über den Einsatz von Künstlicher Inteligenz
+Dokumentation und Reflexion über den Einsatz von Künstlicher Intelligenz.
 
 ## Übersicht
-Eine kurze übersicht über das benutzte KI Model.
+Eine kurze Übersicht über das verwendete KI-Modell.
 
-- Model: GPT-5
+- Model: GPT-5  
 - Betreiber: Microsoft Copilot
 
 ## AI Nutzung
-Übersicht über wann und wie die KI verwendet wurde.
+Übersicht darüber, wann und wie die KI verwendet wurde.
 
-- CSS Styling basierend auf den überladungen der Chakra Ui Komponenten.
-- Mathematische berechnungen..
-- Programmierung der Chatview Komponenten
-- Test erstellung und Definierung.
-- Hilfe bei Fehlerbehebungen.
-- Generierung der OpenAPI specifikation.
+- CSS-Styling auf Basis der Überschreibungen von Chakra-UI-Komponenten
+- Mathematische Berechnungen
+- Programmierung der Chat-View-Komponenten
+- Testerstellung und Testdefinition
+- Unterstützung bei der Fehlerbehebung
+- Generierung der OpenAPI-Spezifikation
+- Rechtschreibung und Grammatik
+
 ## Fallbeispiele
-Interaktion mit der KI an drei verschiedenen Fallbeispielen.
+Interaktion mit der KI anhand von drei verschiedenen Fallbeispielen.
 
 ### Fallbeispiel 1: Styling
-#### Ausgangssituation
-In verschiedenen Abschnitten war der Ersteller dieser Applikation sich nicht sicher, wie genau das Styling gemacht werden soll, damit das gewünchte ergebnis entsteht. 
-#### Einsatz der KI
-Erstellen eines Box shadows
 
-Prompt:
-Ich möchte meiner flex einen schatten unten geben typescript chakra ui
+#### Ausgangssituation
+
+In verschiedenen Abschnitten war sich der Ersteller dieser Applikation nicht sicher, wie genau das Styling umgesetzt werden sollte, um das gewünschte Ergebnis zu erzielen.
+
+#### Einsatz der KI
+
+Erstellung eines Box-Shadows.
+
+**Prompt:**
+
+Ich möchte meiner Flexbox einen Schatten an der Unterseite hinzufügen. Wie setze ich das mit TypeScript und Chakra UI um?
 
 #### Ergebnis
 ``` Typescript
@@ -37,18 +44,21 @@ Ich möchte meiner flex einen schatten unten geben typescript chakra ui
 </Flex>
 ```
 
-#### Reflextion
-Die Künstliche Inteligenz konnte den Style recht einfach umsetzen. Bei komplexeren Styling hatte sie allerdings probleme diese sofort richtig zu erstellen. Dies kann einerseits an der Ungenauheit der eingegebenen Prompts liegen, einerseits kann es auch an dem Kontext selbst. Der Ersteller dieser Applikation hat öffters gemerkt, dass die KI im laufe des Erstellen der verschiedenen Stylings den Kontext verlor, dass es sich in dem Projekt um Chakra Ui Komponenten handelt.
+#### Reflexion
+Die Künstliche Intelligenz konnte das Styling relativ einfach umsetzen. Bei komplexeren Styling-Aufgaben hatte sie allerdings Schwierigkeiten, diese direkt korrekt zu erstellen. Dies kann einerseits an der Ungenauigkeit der eingegebenen Prompts liegen, andererseits aber auch am fehlenden Kontext.
 
-### Fallbeispiel 2: Mathematische erstellung des Pokédex Schriftführung.
+Der Ersteller dieser Applikation hat häufiger festgestellt, dass die KI im Laufe der Umsetzung verschiedener Styling-Aufgaben den Kontext verlor und nicht mehr berücksichtigte, dass es sich bei den verwendeten Komponenten im Projekt um Chakra-UI-Komponenten handelt.
+
+### Fallbeispiel 2: Mathematische Erstellung des Pokédex-Schriftzugs
 #### Ausgangssituation
-Das Schriftzeichen zug des Pokémon Logos wird leicht gebogen dargestellt. Für den Pokédex Schriftzug sollte dies auch umgesetzt werden.
+Der Schriftzug des Pokémon-Logos ist leicht gebogen dargestellt. Dieser Effekt sollte auch für den Pokédex-Schriftzug umgesetzt werden.
 
 #### Einsatz der KI
-Erstellen des Pokémon schriftzugs basierent auf einer Parabel. 
+Erstellung einer Biegung des Pokédex-Schriftzugs auf Basis einer Parabel.
 
-Prompt:
-Mach es so, dass die Schriftzeichen von PoKéDex wie eine Parabel nach oben verschoben werden.
+**Prompt:**
+
+Mach es so, dass die Schriftzeichen von „PoKéDex“ wie eine Parabel nach oben verschoben werden.
 
 #### Ergebnis
 ```Typescript
@@ -81,21 +91,22 @@ export default function Logo() {
 }
 ```
 
-#### Reflextion
-Der code den die KI generierte hat, hat genau das gemacht was der Ersteller dieser Applikation erwartet hat. Sie wurde anschließend noch ein wenig an die gegebenheiten der Applikation angepasst.
+#### Reflexion
+Der von der KI generierte Code erfüllte genau die Erwartungen des Erstellers dieser Applikation. Anschließend wurde der Code noch geringfügig an die Gegebenheiten der Applikation angepasst.
 
 ### Fallbeispiel 3: Generierung von Tests
 
-#### Ausgangsituation
-Das Erstellen von Tests ist ein geignete Aufgabe für eine KI. Der Aufbau ist immer ähnlich und die erstellung repedetiv.
+#### Ausgangssituation
+Das Erstellen von Tests ist eine geeignete Aufgabe für eine KI. Der Aufbau ist häufig ähnlich und die Erstellung wiederholt sich in vielen Fällen.
 
 #### Einsatz der KI
-Benutzung der KI für das erstellen von einem Komponent Test.
+Verwendung der KI zur Erstellung eines Komponententests.
 
-Prompt:
-Für die Folgende Componente erstelle mir einen Komponent test. Wrap die Komponente in einen < Provider > Tag, da die den Chakra Provider benötigt.
+**Prompt:**
 
-ChatView.tsx
+Erstelle mir für die folgende Komponente einen Komponententest. Umschließe die Komponente mit einem `<Provider>`-Tag, da sie den Chakra-Provider benötigt.
+
+**Datei:** ChatView.tsx
 
 #### Ergebnis
 ```Typescript
@@ -309,20 +320,21 @@ describe("ChatView", () => {
 });
 ```
 
-#### Reflextion
-Das erstellen der Tests hat sehr gut funktioniert, nachdem die ganzen einrichtungs Aufgaben fertig wahren. Was sich allerdings gezeigt hat ist, dass das Fehlen des Zugriffs auf das Projekt in verschiedenen stellen Probleme verursacht hat. So hat die KI wie in diesem Fall nicht beachten können, dass die author variabel in der Message klasse keinen assistant erlaubt. 
+#### Reflexion
+Das Erstellen der Tests hat sehr gut funktioniert, sobald alle Einrichtungsschritte abgeschlossen waren. Allerdings hat sich gezeigt, dass der fehlende Zugriff auf das Projekt an verschiedenen Stellen Probleme verursacht hat.
 
-## Reflextion
-Zum schluss gibt es eine gesammt reflextion mit einer gegenüberstellung von Pro und Kontra.
+So konnte die KI beispielsweise in diesem Fall nicht berücksichtigen, dass die Variable `author` in der Message-Klasse den Wert `assistant` nicht zulässt.
+
+## Reflexion
+Zum Schluss folgt eine Gesamtreflexion mit einer Gegenüberstellung der Vor- und Nachteile.
 
 | Pro | Kontra |
 |------|--------|
-|   Schnellleres Programmieren   |   Führt zu frustration   |
-|   Abnehmen von routine Programmierung   |    Verlust des Überbicks über das Programm    |
-|   Gut für fehlerbehebugn   |    Verschlechtetere Lernerfahrung    |
-|      |    Fehleranfellig, wenn der Kontext des Projekts nicht vorhanden.    |
+| Schnelleres Programmieren | Führt zu Frustration |
+| Übernahme von Routineprogrammierung | Verlust des Überblicks über das Programm |
+| Gute Unterstützung bei der Fehlerbehebung | Verschlechterte Lernerfahrung |
+| | Fehleranfälligkeit, wenn der Kontext des Projekts fehlt |
 
+Die KI hat sowohl Vor- als auch Nachteile. Sie hat beim Programmierer der Applikation in vielen Punkten für Frustration gesorgt, da sie nie den vollständigen Kontext des gesamten Projekts hatte und deshalb häufig eigene Annahmen treffen musste.
 
-Die KI ist sowohl gut als auch schlecht. Den Programmierer der Applikation hat sie in vielen punkten frustrierert, weil die KI nie den Kontext führ das gesammte Projekt hatte und deshalb immer anahmen treffen musste.
-
-Für zukünftige Projekte wird es sinn machen einen Weg zu finden, dass die KI zugriff auf das Projekt hat. Dies sollte aber eher im Beruflichen Kontext und nicht im Lehr Kontext passieren. 
+Für zukünftige Projekte kann es sinnvoll sein, einen Weg zu finden, der KI Zugriff auf das gesamte Projekt zu ermöglichen. Dies sollte allerdings eher im beruflichen Kontext als im Lehrkontext geschehen.

@@ -118,6 +118,7 @@ Für genauere Informationen zur KI-Nutzung schauen Sie bitte im AI Engineering J
 - Testerstellung und Testdefinition
 - Unterstützung bei der Fehlerbehebung
 - Generierung der OpenAPI-Spezifikation
+- Rechtschreibung und Grammatik
 
 ## Fazit und Ausblick
 In diesem Projekt wurde eine kleine Wissenssammlung über Pokémon in Form eines kleinen Pokédex umgesetzt.
