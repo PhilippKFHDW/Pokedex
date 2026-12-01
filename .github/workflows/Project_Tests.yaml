@@ -1,0 +1,79 @@
+name: Run Tests and Coverage
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  frontend-tests:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Frontend/Pokedex-Client
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Frontend/Pokedex-Client/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest with coverage
+        run: npm run test -- --run --coverage
+
+      - name: Upload frontend coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: Frontend/Pokedex-Client/coverage
+
+  backend-tests:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore test project
+        run: |
+          dotnet restore Backend/PokemonAPI/tests/Org.OpenAPITools.Tests/Org.OpenAPITools.Tests.csproj
+
+      - name: Build test project
+        run: |
+          dotnet build Backend/PokemonAPI/tests/Org.OpenAPITools.Tests/Org.OpenAPITools.Tests.csproj \
+            --configuration Release \
+            --no-restore
+
+      - name: Run tests with coverage
+        run: |
+          dotnet test Backend/PokemonAPI/tests/Org.OpenAPITools.Tests/Org.OpenAPITools.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            /p:CollectCoverage=true \
+            /p:CoverletOutputFormat=cobertura \
+            /p:CoverletOutput=./TestResults/Coverage/
+
+      - name: Upload backend coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: Backend/PokemonAPI/tests/Org.OpenAPITools.Tests/TestResults

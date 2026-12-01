@@ -7,7 +7,7 @@ die reine Darstellung von Informationen. Ziel der Anwendung ist es Benutzern ein
 und einfachen Zugriff auf Informationen zu einem bestimmten Pokémon zu ermöglichen.
 
 # Dokumentation
-Dies ist die Dokumentation des Projektes. Sie besteht aus sechs Abschnitten: Motivation, Anforderungen, Tools/Teschniche Mittel ,Architektur, Qualitätsicherung und eine Dokumentation zur KI-nutzung.
+Dies ist die Dokumentation des Projektes. Sie besteht aus sieben Abschnitten: Motivation, Anforderungen, Tools/Teschniche Mittel ,Architektur, Qualitätsicherung, eine Dokumentation zur KI-nutzung und eine Reflextion.
 
 ## Motivation
 Das Projekt wurde durchgeführt weil der ersteller dieser Applikation schon immer mal einen Pokédex umzusetzen. Zusätzlich bietet sich die Umsetzung für die Leistung im Studium an.
@@ -80,10 +80,12 @@ Der Server ist für die Abfrage von Pokémon Daten von der PokéAPI und die Komm
 #### Bibilotheken
 - ASP.NET
 - OpenAI
+    - Kommunikation mit der Künstlichen Inteligenz 
 - PokeApiNet
+    - Bibilothek für den Zugriff auf die PokéAPI.
 
 #### Benutzte Endwurfsmuster
-- MVC nach
+- MVC
 
 
 ## Qualitätsicherung
