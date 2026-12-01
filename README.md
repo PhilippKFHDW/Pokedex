@@ -7,7 +7,7 @@ die reine Darstellung von Informationen. Ziel der Anwendung ist es Benutzern ein
 und einfachen Zugriff auf Informationen zu einem bestimmten Pokémon zu ermöglichen.
 
 # Dokumentation
-Dies ist die Dokumentation des Projektes. Sie besteht aus sieben Abschnitten: Motivation, Anforderungen, Tools/Teschniche Mittel ,Architektur, Qualitätsicherung, eine Dokumentation zur KI-nutzung und eine Reflextion.
+Dies ist die Dokumentation des Projektes. Sie besteht aus sieben Abschnitten: Motivation, Anforderungen, Tools/Teschniche Mittel, Architektur, Qualitätsicherung, eine Dokumentation zur KI-nutzung und ein Fazit.
 
 ## Motivation
 Das Projekt wurde durchgeführt weil der ersteller dieser Applikation schon immer mal einen Pokédex umzusetzen. Zusätzlich bietet sich die Umsetzung für die Leistung im Studium an.
@@ -94,5 +94,33 @@ Die Qualität der Applikation wird gesichert durch Unit tests. Für das Frontend
 Für die Automatisierung der Tests wurden die Github Actions von Github genutz.
 
 ## KI-Nutzung
+Für genauere Informationen für die KI-Nutzung schauen Sie bitte in AI Engineering Journal nach. Hier ist eine grobe Aufzählung, wo Künstliche Inteligenz benutzt wurde.
+
+- CSS Styling basierend auf den überladungen der Chakra Ui Komponenten.
+- Mathematische berechnungen..
+- Programmierung der Chatview Komponenten
+- Test erstellung und Definierung.
+- Hilfe bei Fehlerbehebungen.
+- Generierung der OpenAPI specifikation.
+
+## Fazit und Ausblick
+In dem Projekt wurde eine kleine Wissenssammlung über Pokémon als eine kleiner Pokédex umgesetzt. 
+
+In dem Projekt wurden verschiedenes wissen ausgebaut als auch neues hinzugefügt. Es wurden neue Kenntnisse in der Benutzung von KI in Projekten gewonnen.
+
+Ein zukünftiger Ausbau des Projekts könnte in richtung erweiterung der Funktionen des Pokédex, die Optimisierung der API und die erweiterung des Test Frameworks auf das Backend.
 
 # How To Use
+
+Hier ist ein kleiner Überblick wie die Applikation zu starten ist.
+
+- Clone Repository
+- Wechsel zu dem Clientverzeichnis
+    - npm install
+    - npm run dev / start
+- Wechsel zu dem Backendverzeichnis *Backend\PokemonAPI\src\Org.OpenAPITools*
+    - Füge einen Client Secret hinzu mit dem API Key für die Künstliche Intelligenz
+        - dotnet user-secrets set "OpenAI:ApiKey" "APIKey"
+
+Jetzt sollte die applikation vollständig funktionieren.
+
