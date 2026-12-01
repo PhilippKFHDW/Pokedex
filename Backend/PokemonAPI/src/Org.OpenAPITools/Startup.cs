@@ -113,7 +113,7 @@ namespace Org.OpenAPITools
                 options.AddPolicy("AllowFrontend", policy =>
                 {
                     policy
-                        .WithOrigins("http://localhost:5173")
+                        .WithOrigins(["http://localhost:5173", "https://stephine-spookiest-euna.ngrok-free.dev"])
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });

@@ -22,30 +22,75 @@ einem Pokémon zu interagieren um mehr wissen über einen bestimmten Aspekt
 anzuzeigen. 
 - Die Applikation kann dem Benutzer die Möglichkeit geben mit einem KI-Agenten zu 
 interagieren, um eine Kampfstratigie gegen ein Pokémon zu entwickeln. 
-### Server 
-- Der Server muss mit einer Pokémon Datenbank Schnittstelle interagieren, um 
+### Backend 
+- Das Backend muss mit einer Pokémon Datenbank Schnittstelle interagieren, um 
 Informationen über Pokémon abzurufen. 
-- Der Server muss die Abgerufenen Informationen an die Web-App weitergeben können. 
-- Der Server kann eine Schnittstelle zu einem KI-Agenten bereitstellen. 
+- Das Backend muss die Abgerufenen Informationen an die Web-App weitergeben können. 
+- Das Backend kann eine Schnittstelle zu einem KI-Agenten bereitstellen. 
 
 ## Tools/Teschniche Mittel
 
+### Entwicklungsumgebung
+- Visualstudio Code (Frontend)
+- Visualstudio 2026 Community (Backend)
+
 ### Web-App 
 - Die Web-App wird in React programmiert mit der Skript Sprache TypeScript.  
-- Als React Framework wird, Vite benutzt. 
+- Als React Framework wird Vite benutzt. 
 - Als Komponenten Bibliothek wird Chakra UI benutzt. 
-- Test-Framework ist Jest 
-### Server 
-- Der Server wird mit ASP.Net erstellt. Version .Net 10. 
-- Als API-Schnittstelle für die Pokémon Datenbank wird die PokéAPI benutzt. 
+- Test-Framework ist Vitest.
+- OpenAPI
+- NodeJS 24.18.0 
+### Backend 
+- Das Backend wird mit ASP.Net erstellt. Version .Net 10. 
+- Als API-Schnittstelle für die Pokémon Datenbank wird die PokéAPI benutzt.
+- OpenAPI
+- .Net 10
 
 ### Versionierung 
 - Das Versionsverwaltungssystem ist Git 
 - Host Service für Git-Repository ist GitHub.
- 
+
+### Sonstige
+- GPT-5
+- Openapi CLI
+
 ## Architektur
+Die Applikation besteht  aus einem React Frontend, einer .Net API für den Zugriff auf die PokeAPI. Diese sind als Client-Server Architektur aufgebaut.
+
+### Web-App
+Die Web App ist für die Anzeigen der Daten und die Interaktion mit dem User Verantwortlich
+
+#### Bibilotheken
+- React
+- Tanstack React Query
+    - Benutzt für 
+- React Router Dom
+    - Benutzt für Routing innerhalb der App zu verschidenen Pages und übergabe von Daten zwichen Pages.
+- Chakra UI
+    - Komponenten Bibilothek
+
+#### Benutzte Endwurfsmuster
+- MVVM
+- Singelton
+
+### Server
+Der Server ist für die Abfrage von Pokémon Daten von der PokéAPI und die Kommunikation mit dem KI-Agenten zuständig. Diese Daten werden an den Client weitergegeben auf Anfrage.
+
+#### Bibilotheken
+- ASP.NET
+- OpenAI
+- PokeApiNet
+
+#### Benutzte Endwurfsmuster
+- MVC nach
 
 
 ## Qualitätsicherung
+Die Qualität der Applikation wird gesichert durch Unit tests. Für das Frontend war zum Anfang des Projektes Jest vorgesehen, einfach aus dem Grund weil der ersteller dieser Applikation erfahrung in dem Test Framework hat. Allerdings stellte sich herraus, dass Vite probleme hat mit Jest zusammen zu arbeiten. Dies liegt daran, das Jest für CommonJS entwickelt wurde und Vite auf ES Moduls. Weshalb am Ende Vitest als Testframework benutzt wurde.
+
+Für die Automatisierung der Tests wurden die Github Actions von Github genutz.
 
 ## KI-Nutzung
+
+# How To Use
